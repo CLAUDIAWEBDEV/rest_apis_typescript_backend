@@ -30,6 +30,7 @@ const server = express()
 // Permitir conexiones
 const corsOptions : CorsOptions = {
     origin: function(origin, callback) {
+        console.log("==>", origin, "-", process.env.FRONTEND_URL)
         if(origin === process.env.FRONTEND_URL) {
             callback(null, true)
         } else {
